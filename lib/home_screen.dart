@@ -33,55 +33,58 @@ class _HomeScreenState extends State<HomeScreen> {
           });
         }
       },
-      child: Scaffold(
-        appBar: AppBar(
-          flexibleSpace: Image(
-            image: AssetImage('assets/background.png'),
+      child: Stack(
+        children: [
+          Image.asset(
+            "assets/background.png",
+            height: MediaQuery.of(context).size.height,
+            width: MediaQuery.of(context).size.width,
             fit: BoxFit.fill,
           ),
-          backgroundColor: Colors.transparent,
-          title: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image.asset('assets/cropped_icon.png', height: 35),
-              const SizedBox(width: 8),
-              const Text('Me Before Water'),
-            ],
-          ),
-        ),
-        body: Container(
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage("assets/background.png"),
-              fit: BoxFit.fill,
+          Scaffold(
+            backgroundColor: Colors.transparent,
+            appBar: AppBar(
+              backgroundColor: Colors.transparent,
+              title: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset('assets/cropped_icon.png', height: 35),
+                  const SizedBox(width: 8),
+                  const Text('Me Before Water'),
+                ],
+              ),
+            ),
+            body: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Consumer<WaterProvider>(
+                    builder: (context, waterProvider, child) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _buildHydrationCard(
+                            context,
+                            waterProvider,
+                            constraints,
+                          ),
+                          const SizedBox(height: 24),
+                          _buildLogWaterCard(
+                            context,
+                            waterProvider,
+                            constraints,
+                          ),
+                          const SizedBox(height: 24),
+                          _buildTodaysEntries(context, waterProvider),
+                        ],
+                      );
+                    },
+                  ),
+                );
+              },
             ),
           ),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              return SingleChildScrollView(
-                padding: const EdgeInsets.all(16.0),
-                child: Consumer<WaterProvider>(
-                  builder: (context, waterProvider, child) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _buildHydrationCard(
-                          context,
-                          waterProvider,
-                          constraints,
-                        ),
-                        const SizedBox(height: 24),
-                        _buildLogWaterCard(context, waterProvider, constraints),
-                        const SizedBox(height: 24),
-                        _buildTodaysEntries(context, waterProvider),
-                      ],
-                    );
-                  },
-                ),
-              );
-            },
-          ),
-        ),
+        ],
       ),
     );
   }

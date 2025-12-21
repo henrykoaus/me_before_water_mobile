@@ -17,49 +17,52 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        flexibleSpace: Image(
-          image: AssetImage('assets/background.png'),
+    return Stack(
+      children: [
+        Image.asset(
+          "assets/background.png",
+          height: MediaQuery.of(context).size.height,
+          width: MediaQuery.of(context).size.width,
           fit: BoxFit.fill,
         ),
-        backgroundColor: Colors.transparent,
-        title: const Text('Hydration History'),
-      ),
-      body: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assets/background.png"),
-            fit: BoxFit.fill,
+        Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            title: const Text('Hydration History'),
+          ),
+          body: LayoutBuilder(
+            builder: (context, constraints) {
+              return Consumer<WaterProvider>(
+                builder: (context, waterProvider, child) {
+                  return Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Review your water intake over the last week or month.',
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                        const SizedBox(height: 24),
+                        _buildDateRangeToggle(),
+                        const SizedBox(height: 32),
+                        Expanded(
+                          child: _buildChart(
+                            context,
+                            waterProvider,
+                            constraints,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              );
+            },
           ),
         ),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return Consumer<WaterProvider>(
-              builder: (context, waterProvider, child) {
-                return Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Review your water intake over the last week or month.',
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                      const SizedBox(height: 24),
-                      _buildDateRangeToggle(),
-                      const SizedBox(height: 32),
-                      Expanded(
-                        child: _buildChart(context, waterProvider, constraints),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            );
-          },
-        ),
-      ),
+      ],
     );
   }
 
