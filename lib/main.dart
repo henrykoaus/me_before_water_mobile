@@ -20,6 +20,7 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         title: 'Me Before Water',
         theme: AppTheme.lightTheme,
+        debugShowCheckedModeBanner: false,
         home: const MainScreen(),
         routes: {
           '/history': (context) => const HistoryScreen(),

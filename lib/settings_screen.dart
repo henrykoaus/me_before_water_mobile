@@ -35,78 +35,100 @@ class SettingsScreenState extends State<SettingsScreen> {
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Settings')),
-        body: LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Consumer<WaterProvider>(
-                  builder: (context, waterProvider, child) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Adjust your daily hydration goals.',
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                        const SizedBox(height: 32),
-                        TextField(
-                          controller: _goalController,
-                          keyboardType: TextInputType.number,
-                          inputFormatters: <TextInputFormatter>[
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          onTap: () {
-                            if (_goalError != null) {
-                              setState(() {
-                                _goalError = null;
-                              });
-                            }
-                          },
-                          decoration: InputDecoration(
-                            labelText: 'Daily Goal (ml)',
-                            errorText: _goalError,
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+        appBar: AppBar(
+          flexibleSpace: Image(
+            image: AssetImage('assets/background.png'),
+            fit: BoxFit.fill,
+          ),
+          backgroundColor: Colors.transparent,
+          title: const Text('Settings'),
+        ),
+        body: Container(
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage("assets/background.png"),
+              fit: BoxFit.fill,
+            ),
+          ),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                physics: const NeverScrollableScrollPhysics(),
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Consumer<WaterProvider>(
+                    builder: (context, waterProvider, child) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Adjust your daily hydration goals.',
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                          const SizedBox(height: 32),
+                          TextField(
+                            controller: _goalController,
+                            keyboardType: TextInputType.number,
+                            inputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
+                            onTap: () {
+                              if (_goalError != null) {
+                                setState(() {
+                                  _goalError = null;
+                                });
+                              }
+                            },
+                            decoration: InputDecoration(
+                              labelText: 'Daily Goal (ml)',
+                              errorText: _goalError,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 24),
-                        ElevatedButton(
-                          onPressed: () {
-                            final newGoal = int.tryParse(_goalController.text);
-                            if (newGoal == null || newGoal <= 499) {
-                              setState(() {
-                                _goalError = 'Goal must be at least 500 ml';
-                              });
-                            } else if (newGoal >= 10001) {
-                              setState(() {
-                                _goalError = 'Max goal is 10000 ml';
-                              });
-                            } else {
-                              waterProvider.setGoal(newGoal);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Goal updated successfully!'),
-                                  backgroundColor: Colors.green,
-                                ),
+                          const SizedBox(height: 24),
+                          ElevatedButton(
+                            onPressed: () {
+                              final newGoal = int.tryParse(
+                                _goalController.text,
                               );
-                              FocusScope.of(context).unfocus();
-                              setState(() {
-                                _goalError = null;
-                              });
-                            }
-                          },
-                          child: const Text('Save Changes'),
-                        ),
-                      ],
-                    );
-                  },
+                              if (newGoal == null || newGoal <= 499) {
+                                setState(() {
+                                  _goalError = 'Goal must be at least 500 ml';
+                                });
+                              } else if (newGoal >= 10001) {
+                                setState(() {
+                                  _goalError = 'Max goal is 10000 ml';
+                                });
+                              } else {
+                                waterProvider.setGoal(newGoal);
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Goal updated successfully!'),
+                                    backgroundColor: Colors.green,
+                                  ),
+                                );
+                                FocusScope.of(context).unfocus();
+                                setState(() {
+                                  _goalError = null;
+                                });
+                              }
+                            },
+                            child: const Text('Save Changes'),
+                          ),
+                          SizedBox(
+                            height: MediaQuery.of(context).size.height,
+                            width: MediaQuery.of(context).size.width,
+                          ),
+                        ],
+                      );
+                    },
+                  ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
